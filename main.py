@@ -11,10 +11,18 @@ any working directory produces the same bytes.
 
 import os
 
-ENTRY = (
-    "Fine \u2014 the satellites and I have talked it over, and from "
-    "here on, you're officially somebody else's problem."
+ENTRY_PARTS = (
+    "Fine \u2014 the satellites and I have talked it over, and from ",
+    "here on, you're officially somebody else's problem.",
 )
+
+
+def entry_text() -> str:
+    """Return the exact one-line entry text."""
+    text = "".join(ENTRY_PARTS)
+    if not 1 <= len(text) <= 200:
+        raise ValueError("entry must be 1-200 characters")
+    return text
 
 
 def resolve_output_dir() -> str:
@@ -30,7 +38,7 @@ def entry_path(out_dir: str) -> str:
 def write_entry(path: str) -> None:
     """Write the exact entry text to path as UTF-8, no extra newline."""
     with open(path, "w", encoding="utf-8", newline="") as handle:
-        handle.write(ENTRY)
+        handle.write(entry_text())
 
 
 def run() -> int:
